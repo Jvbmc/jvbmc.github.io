@@ -76,7 +76,7 @@ export const provas: { tecnologia: Texto; uso: Texto; projeto: Texto; link: stri
 
 export const textos = {
   pt: {
-    intro: 'Minha base é web. Agora estudo JavaScript e Flutter.',
+    intro: 'Desenvolvedor front-end. Interfaces web com React e TypeScript, e mobile com Flutter.',
     projetos: 'Projeto', tecnologias: 'Tecnologias', trocar: 'English',
     vetor: 'Vetor', furadeira: 'Furadeira em 3D, com a broca girando',
     divisas: ['Divisa entre ASCII e vetor', 'Divisa entre vetor e 3D'],
@@ -93,7 +93,7 @@ export const textos = {
     provas: 'Cada tecnologia leva ao código', vejaCodigo: 'Código',
   },
   en: {
-    intro: 'Web is my foundation. Now I’m learning JavaScript and Flutter.',
+    intro: 'Front-end developer. Web interfaces with React and TypeScript, and mobile with Flutter.',
     projetos: 'Project', tecnologias: 'Technologies', trocar: 'Português',
     vetor: 'Vector', furadeira: '3D drill with a spinning bit',
     divisas: ['Divider between ASCII and vector', 'Divider between vector and 3D'],
