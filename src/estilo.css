@@ -32,7 +32,7 @@ header { display: flex; justify-content: flex-end; align-items: center; gap: 24p
 header a { display: inline-flex; align-items: center; min-height: 44px; }
 .texto { background: none; border: 0; padding: 0; min-height: 44px; text-decoration: underline; text-underline-offset: .25em; }
 .titulo { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 8px 40px; padding: 0 var(--lado) clamp(16px, 2.4vw, 32px); }
-.titulo p { font-size: 1.15rem; max-width: 30ch; line-height: 1.35; }
+.titulo p { font-size: 1.15rem; max-width: 40ch; line-height: 1.35; }
 h1 { font-size: clamp(3rem, min(11.5vw, 24svh), 11rem); line-height: .95; letter-spacing: -.045em; white-space: nowrap; }
 h1 span { display: inline-block; white-space: pre; font-variation-settings: 'wdth' 118, 'wght' 800; }
 
