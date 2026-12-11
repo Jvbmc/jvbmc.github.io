@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 import { App } from './App'
 import { paraAscii } from './ascii'
@@ -53,4 +53,13 @@ test('ASCII: pixel escuro vira letra cheia, claro e transparente viram espaço',
   const preto = [0, 0, 0, 255], branco = [255, 255, 255, 255], vazio = [0, 0, 0, 0]
   expect(paraAscii([...preto, ...branco, ...vazio, ...preto], 2, 2)).toBe('@ \n @')
   expect(paraAscii([...preto, ...preto, ...branco, ...branco], 2, 2, true)).toBe('  \n@@')
+})
+
+test('o modo pixels troca o texto por imagem e oferece baixar', () => {
+  render(<App />)
+  fireEvent.click(screen.getByRole('button', { name: 'Pixels' }))
+  expect(document.querySelector('.ascii canvas')).toBeTruthy()
+  const ferramenta = within(document.querySelector('.ascii')!.closest('article')!)
+  expect(ferramenta.getByRole('button', { name: 'Baixar imagem' })).toBeTruthy()
+  expect(ferramenta.queryByRole('button', { name: 'Copiar' })).toBeNull()
 })

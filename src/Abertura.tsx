@@ -3,7 +3,7 @@ import { textos, type Idioma } from './conteudo'
 
 const NOME = 'João Bento'
 
-export function Abertura({ idioma, trocarIdioma }: { idioma: Idioma; trocarIdioma: () => void }) {
+export function Abertura({ idioma, trocarIdioma }: { idioma: Idioma; trocarIdioma: (novo: Idioma) => void }) {
   const t = textos[idioma]
   const palco = useRef<HTMLDivElement>(null)
   const [divisas, setDivisas] = useState([100, 100])
@@ -48,7 +48,10 @@ export function Abertura({ idioma, trocarIdioma }: { idioma: Idioma; trocarIdiom
         <header>
           <a href="#projetos">{t.projetos}</a>
           <a href="#tecnologias">{t.tecnologias}</a>
-          <button type="button" className="texto" lang={idioma === 'pt' ? 'en' : 'pt-BR'} onClick={trocarIdioma}>{t.trocar}</button>
+          <div className="idiomas" role="group" aria-label={t.trocar}>
+            <button type="button" lang="pt-BR" aria-label="Português" aria-pressed={idioma === 'pt'} onClick={() => trocarIdioma('pt')}>PT</button>
+            <button type="button" lang="en" aria-label="English" aria-pressed={idioma === 'en'} onClick={() => trocarIdioma('en')}>EN</button>
+          </div>
         </header>
 
         <div className="titulo">

@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react'
-import { paraAscii } from './ascii'
+import { paraAscii, tinta } from './ascii'
 import { textos, type Idioma } from './conteudo'
 
 const COLUNAS = 84
@@ -21,74 +21,129 @@ function Copiar({ texto, idioma }: { texto: string; idioma: Idioma }) {
   return <button type="button" className="acao" onClick={copiar}><span aria-live="polite">{t[estado]}</span></button>
 }
 
-/** Desenha em um canvas escondido, lê os pixels e troca cada um por uma letra. */
-function desenharEmAscii(proporcao: number, pintar: (c: CanvasRenderingContext2D, l: number, a: number) => void) {
-  // Uma letra é quase duas vezes mais alta que larga, então usamos menos linhas que colunas.
-  const linhas = Math.max(1, Math.min(60, Math.round(COLUNAS * proporcao * 0.55)))
+type Modo = 'letras' | 'pixels'
+type Pintar = (c: CanvasRenderingContext2D, l: number, a: number) => void
+
+/** Desenha em um canvas pequeno, com uma célula por letra ou por pixel, e devolve os pixels. */
+function amostrar(proporcao: number, modo: Modo, pintar: Pintar) {
+  // Uma letra é quase duas vezes mais alta que larga; um pixel da grade é quadrado.
+  const aspecto = modo === 'letras' ? 0.55 : 1
+  const colunas = modo === 'letras' ? COLUNAS : 64
+  const linhas = Math.max(1, Math.min(70, Math.round(colunas * proporcao * aspecto)))
   const tela = document.createElement('canvas')
-  tela.width = COLUNAS
+  tela.width = colunas
   tela.height = linhas
   const c = tela.getContext('2d', { willReadFrequently: true })
-  if (!c) return ''
+  if (!c) return null
   c.fillStyle = '#fff'
-  c.fillRect(0, 0, COLUNAS, linhas)
-  pintar(c, COLUNAS, linhas)
-  return paraAscii(c.getImageData(0, 0, COLUNAS, linhas).data, COLUNAS, linhas)
+  c.fillRect(0, 0, colunas, linhas)
+  pintar(c, colunas, linhas)
+  return { dados: c.getImageData(0, 0, colunas, linhas).data, colunas, linhas }
 }
 
-function textoEmAscii(texto: string) {
-  return desenharEmAscii(0.5, (c, l, a) => {
+function pintarTexto(texto: string, modo: Modo): Pintar {
+  return (c, l, a) => {
     c.fillStyle = '#000'
     c.textAlign = 'center'
     c.textBaseline = 'middle'
     c.font = '800 100px "Archivo Variable", sans-serif'
-    const escala = Math.min((l * 0.96) / (c.measureText(texto).width || 1), 0.4)
+    const escala = Math.min((l * 0.96) / (c.measureText(texto).width || 1), (a * 0.9) / 75)
     c.translate(l / 2, a / 2)
-    c.scale(escala, escala * 0.6)
+    c.scale(escala, escala * (modo === 'letras' ? 0.6 : 1))
     c.fillText(texto, 0, 0)
-  })
+  }
+}
+
+const LADO = 10
+
+/** Grade de quadrados: o tamanho de cada um segue o quanto o pixel é escuro. */
+function desenharPixels(tela: HTMLCanvasElement, { dados, colunas, linhas }: NonNullable<ReturnType<typeof amostrar>>) {
+  tela.width = colunas * LADO
+  tela.height = linhas * LADO
+  const c = tela.getContext('2d')
+  if (!c) return
+  const cor = getComputedStyle(tela).color
+  for (let y = 0; y < linhas; y++) {
+    for (let x = 0; x < colunas; x++) {
+      const t = tinta(dados, (y * colunas + x) * 4)
+      c.fillStyle = '#e4e9f5'
+      c.fillRect(x * LADO + 1, y * LADO + 1, LADO - 2, LADO - 2)
+      if (t < 0.06) continue
+      const lado = (LADO - 2) * Math.sqrt(t)
+      c.fillStyle = cor
+      c.fillRect(x * LADO + LADO / 2 - lado / 2, y * LADO + LADO / 2 - lado / 2, lado, lado)
+    }
+  }
 }
 
 function Ascii({ idioma }: { idioma: Idioma }) {
   const t = textos[idioma]
   const id = useId()
+  const tela = useRef<HTMLCanvasElement>(null)
   const [texto, setTexto] = useState('João')
+  const [foto, setFoto] = useState<ImageBitmap | null>(null)
+  const [modo, setModo] = useState<Modo>('letras')
   const [arte, setArte] = useState('')
   const [erro, setErro] = useState(false)
 
   useEffect(() => {
     let saiu = false
-    const desenhar = () => { if (!saiu) setArte(textoEmAscii(texto)) }
+    const desenhar = () => {
+      if (saiu) return
+      const pintar: Pintar = foto ? (c, l, a) => c.drawImage(foto, 0, 0, l, a) : pintarTexto(texto, modo)
+      const amostra = amostrar(foto ? foto.height / foto.width : 0.5, modo, pintar)
+      if (!amostra) return
+      if (modo === 'letras') setArte(paraAscii(amostra.dados, amostra.colunas, amostra.linhas))
+      else if (tela.current) desenharPixels(tela.current, amostra)
+    }
     desenhar()
-    setErro(false)
     // A fonte pode chegar depois; aí o desenho é refeito.
-    document.fonts?.load('800 100px "Archivo Variable"').then(desenhar, () => {})
+    if (!foto) document.fonts?.load('800 100px "Archivo Variable"').then(desenhar, () => {})
     return () => { saiu = true }
-  }, [texto])
+  }, [texto, foto, modo])
 
   async function abrirImagem(arquivo?: File) {
     if (!arquivo) return
     try {
-      const imagem = await createImageBitmap(arquivo)
-      setArte(desenharEmAscii(imagem.height / imagem.width, (c, l, a) => c.drawImage(imagem, 0, 0, l, a)))
-      imagem.close()
+      const nova = await createImageBitmap(arquivo)
+      foto?.close()
+      setFoto(nova)
       setErro(false)
     } catch {
       setErro(true)
     }
   }
 
+  function baixar() {
+    const link = document.createElement('a')
+    link.download = 'pixels.png'
+    link.href = tela.current!.toDataURL('image/png')
+    link.click()
+  }
+
   return (
     <article>
       <h3>{t.asciiTitulo}</h3>
-      <div className="papel ascii"><pre role="img" aria-label={t.asciiTitulo}>{arte}</pre></div>
+      <div className="opcoes claro" role="group" aria-label={t.asciiModo}>
+        {(['letras', 'pixels'] as const).map(m => (
+          <button type="button" key={m} aria-pressed={modo === m} onClick={() => setModo(m)}>{t[m]}</button>
+        ))}
+      </div>
+      <div className="papel ascii">
+        {modo === 'letras'
+          ? <pre role="img" aria-label={t.asciiTitulo}>{arte}</pre>
+          : <canvas ref={tela} role="img" aria-label={t.asciiTitulo} />}
+      </div>
       <div className="controles">
         <label htmlFor={`${id}-texto`}>{t.asciiTexto}</label>
-        <input id={`${id}-texto`} value={texto} maxLength={10} onChange={e => setTexto(e.target.value)} />
+        <input id={`${id}-texto`} value={texto} maxLength={10}
+          onChange={e => { setTexto(e.target.value); foto?.close(); setFoto(null) }} />
         <label className="acao arquivo">{t.asciiImagem}
           <input type="file" accept="image/*" onChange={e => { abrirImagem(e.target.files?.[0]); e.target.value = '' }} />
         </label>
-        <Copiar texto={arte} idioma={idioma} />
+        {modo === 'letras'
+          ? <Copiar texto={arte} idioma={idioma} />
+          : <button type="button" className="acao" onClick={baixar}>{t.baixarImagem}</button>}
       </div>
       {erro && <p role="alert">{t.asciiErro}</p>}
     </article>

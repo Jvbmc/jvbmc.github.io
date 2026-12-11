@@ -22,7 +22,7 @@ export function App() {
   return (
     <>
       <main>
-        <Abertura idioma={idioma} trocarIdioma={() => setIdioma(idioma === 'pt' ? 'en' : 'pt')} />
+        <Abertura idioma={idioma} trocarIdioma={setIdioma} />
         <Oficina idioma={idioma} />
         <Projetos idioma={idioma} />
         <section className="provas" id="tecnologias">
