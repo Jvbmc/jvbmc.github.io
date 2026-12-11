@@ -25,7 +25,7 @@ function criarFuradeira() {
 
   const material = (color: string, roughness = 0.45, metalness = 0) =>
     new THREE.MeshStandardMaterial({ color, roughness, metalness })
-  const azul = material('#1f55f0')
+  const azul = material('#1d4f8c')
   const preto = material('#1b262b', 0.7)
   const metal = material('#c9d1d6', 0.25, 0.85)
   const amarelo = material('#ffd42e')

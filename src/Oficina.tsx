@@ -66,7 +66,7 @@ function desenharPixels(tela: HTMLCanvasElement, { dados, colunas, linhas }: Non
   for (let y = 0; y < linhas; y++) {
     for (let x = 0; x < colunas; x++) {
       const t = tinta(dados, (y * colunas + x) * 4)
-      c.fillStyle = '#e4e9f5'
+      c.fillStyle = '#e2efe9'
       c.fillRect(x * LADO + 1, y * LADO + 1, LADO - 2, LADO - 2)
       if (t < 0.06) continue
       const lado = (LADO - 2) * Math.sqrt(t)
