@@ -1,0 +1,83 @@
+import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from 'react'
+import { textos, type Idioma } from './conteudo'
+
+const NOME = 'João Bento'
+
+export function Abertura({ idioma, trocarIdioma }: { idioma: Idioma; trocarIdioma: () => void }) {
+  const t = textos[idioma]
+  const palco = useRef<HTMLDivElement>(null)
+  const [divisas, setDivisas] = useState([100, 100])
+  const [arrastando, setArrastando] = useState(false)
+  const [falhou, setFalhou] = useState(false)
+
+  // O 3D pesa, então só é baixado depois que o texto já apareceu.
+  useEffect(() => {
+    let desligar: (() => void) | undefined
+    let saiu = false
+    import('./furadeira')
+      .then(m => {
+        if (saiu) return
+        desligar = m.montar(palco.current!)
+        setDivisas([34, 66])
+      })
+      .catch(() => { if (!saiu) setFalhou(true) })
+    return () => { saiu = true; desligar?.() }
+  }, [])
+
+  function mover(i: number, valor: number) {
+    const [min, max] = i === 0 ? [4, divisas[1] - 6] : [divisas[0] + 6, 96]
+    setDivisas(divisas.with(i, Math.min(max, Math.max(min, valor))))
+  }
+
+  function aoArrastar(i: number, e: PointerEvent) {
+    if (!e.currentTarget.hasPointerCapture(e.pointerId)) return
+    const area = palco.current!.getBoundingClientRect()
+    mover(i, ((e.clientX - area.left) / area.width) * 100)
+  }
+
+  function aoTeclar(i: number, e: KeyboardEvent) {
+    const passo = e.key === 'ArrowLeft' ? -2 : e.key === 'ArrowRight' ? 2 : 0
+    if (!passo) return
+    e.preventDefault()
+    mover(i, divisas[i] + passo)
+  }
+
+  return (
+    <div className="entrada">
+      <div className="abertura">
+        <header>
+          <a href="#projetos">{t.projetos}</a>
+          <a href="#tecnologias">{t.tecnologias}</a>
+          <button type="button" className="texto" lang={idioma === 'pt' ? 'en' : 'pt-BR'} onClick={trocarIdioma}>{t.trocar}</button>
+        </header>
+
+        <div className="titulo">
+          <h1 aria-label={NOME}>
+            {[...NOME].map((letra, i) => (
+              <span key={i} aria-hidden="true" style={{ '--i': i } as CSSProperties}>{letra}</span>
+            ))}
+          </h1>
+          <p>{t.intro}</p>
+        </div>
+
+        <div ref={palco} className="palco3d" data-arrastando={arrastando || undefined}
+          style={{ '--d1': `${divisas[0]}%`, '--d2': `${divisas[1]}%` } as CSSProperties}>
+          <div className="faixa faixa-ascii"><pre aria-hidden="true" /><b>ASCII</b></div>
+          <div className="faixa faixa-vetor"><svg aria-hidden="true"><path /></svg><b>{t.vetor}</b></div>
+          <div className="faixa faixa-3d"><canvas role="img" aria-label={t.furadeira} /><b>3D</b></div>
+          {falhou && <p className="aviso">{t.falhou3d}</p>}
+          {divisas[0] < 100 && divisas.map((valor, i) => (
+            <button type="button" key={i} className="divisa" role="slider" aria-label={t.divisas[i]}
+              aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(valor)}
+              style={{ left: `var(--d${i + 1})` }}
+              onPointerDown={e => { e.currentTarget.setPointerCapture(e.pointerId); setArrastando(true) }}
+              onPointerMove={e => aoArrastar(i, e)}
+              onLostPointerCapture={() => setArrastando(false)}
+              onKeyDown={e => aoTeclar(i, e)} />
+          ))}
+          <div className="buraco" aria-hidden="true" />
+        </div>
+      </div>
+    </div>
+  )
+}
