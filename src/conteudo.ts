@@ -48,6 +48,11 @@ export const provas: { tecnologia: Texto; uso: Texto; projeto: Texto; link: stri
     projeto: exame, link: `${PERFIL}/exame-em-dia/blob/main/lib/features/exames/telas/evolucao_indicador.dart`,
   },
   {
+    tecnologia: { pt: 'SQLite', en: 'SQLite' },
+    uso: { pt: 'Banco local: criar, ler, atualizar e excluir', en: 'Local database: create, read, update and delete' },
+    projeto: { pt: 'Gerenciador de Tarefas', en: 'Task Manager' }, link: `${PERFIL}/gerenciador/blob/main/lib/database/banco_dados.dart`,
+  },
+  {
     tecnologia: { pt: 'Supabase', en: 'Supabase' },
     uso: { pt: 'Login com e-mail e senha', en: 'Email and password login' },
     projeto: exame, link: `${PERFIL}/exame-em-dia/blob/main/lib/features/acesso/entrar.dart`,
@@ -76,7 +81,7 @@ export const provas: { tecnologia: Texto; uso: Texto; projeto: Texto; link: stri
 
 export const textos = {
   pt: {
-    intro: 'Desenvolvedor front-end, apaixonado por programação e sempre estudando. Crio interfaces para web e mobile que se movem.',
+    intro: 'Desenvolvedor web e mobile, apaixonado por programação e sempre estudando. Crio sites e apps da interface ao banco de dados.',
     projetos: 'Projeto', tecnologias: 'Tecnologias', trocar: 'English',
     vetor: 'Vetor', furadeira: 'Furadeira em 3D, com a broca girando',
     divisas: ['Divisa entre ASCII e vetor', 'Divisa entre vetor e 3D'],
@@ -93,7 +98,7 @@ export const textos = {
     provas: 'Cada tecnologia leva ao código', vejaCodigo: 'Código',
   },
   en: {
-    intro: 'Front-end developer, passionate about programming and always learning. I build web and mobile interfaces that move.',
+    intro: 'Web and mobile developer, passionate about programming and always learning. I build sites and apps from UI to database.',
     projetos: 'Project', tecnologias: 'Technologies', trocar: 'Português',
     vetor: 'Vector', furadeira: '3D drill with a spinning bit',
     divisas: ['Divider between ASCII and vector', 'Divider between vector and 3D'],
