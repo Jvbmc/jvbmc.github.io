@@ -10,7 +10,7 @@
   --linha: light-dark(#d5e0e3, #2a4047);
   --escuro: #10242b;
   --azul: #1238e6;
-  --laranja: #ff5a1f;
+  --verde: #2ee59d;
   --ease-out: cubic-bezier(.23, 1, .32, 1);
   --ease-in-out: cubic-bezier(.77, 0, .175, 1);
   --mono: ui-monospace, Consolas, Menlo, monospace;
@@ -44,7 +44,7 @@ h1 span { display: inline-block; white-space: pre; font-variation-settings: 'wdt
 .faixa { position: absolute; inset: 0; overflow: hidden; }
 .faixa-ascii { background: var(--fundo); border-top: 2px solid var(--tinta); clip-path: inset(0 calc(100% - var(--d1)) 0 0); }
 .faixa-vetor { background: var(--azul); color: #fff; clip-path: inset(0 calc(100% - var(--d2)) 0 var(--d1)); }
-.faixa-3d { background: var(--laranja); color: var(--escuro); clip-path: inset(0 0 0 var(--d2)); }
+.faixa-3d { background: var(--verde); color: var(--escuro); clip-path: inset(0 0 0 var(--d2)); }
 .faixa pre { position: absolute; inset: 0; margin: 0; font: 11px/11px var(--mono); }
 .faixa svg, .faixa canvas { display: block; width: 100%; height: 100%; }
 .faixa path { fill: none; stroke: currentColor; stroke-width: .8; }
@@ -96,9 +96,9 @@ h1 span { display: inline-block; white-space: pre; font-variation-settings: 'wdt
 .curva svg { display: block; width: 100%; max-height: 380px; }
 .curva path { fill: none; vector-effect: non-scaling-stroke; }
 .grade { stroke: #cfd8e0; }
-.haste { stroke: var(--laranja); stroke-width: 2; }
+.haste { stroke: var(--verde); stroke-width: 2; }
 .linha { stroke: var(--azul); stroke-width: 5; stroke-linecap: round; }
-.curva circle { fill: var(--laranja); stroke: #fff; stroke-width: 2; cursor: grab; touch-action: none; }
+.curva circle { fill: var(--verde); stroke: #fff; stroke-width: 2; cursor: grab; touch-action: none; }
 .curva circle:focus-visible { outline: none; stroke: var(--escuro); }
 .pista { border-bottom: 2px solid var(--escuro); padding-bottom: 6px; }
 .broca { width: 64px; height: 20px; background: repeating-linear-gradient(115deg, #10242b 0 5px, #7c8b92 5px 10px); clip-path: polygon(0 0, 78% 0, 100% 50%, 78% 100%, 0 100%); }
@@ -125,7 +125,7 @@ h1 span { display: inline-block; white-space: pre; font-variation-settings: 'wdt
 .provas h3 { font-size: 1.2rem; font-weight: 700; line-height: 1.2; }
 .onde { color: var(--suave); font-size: .95rem; }
 
-footer { padding: clamp(48px, 7vw, 104px) var(--lado); background: var(--laranja); color: var(--escuro); }
+footer { padding: clamp(48px, 7vw, 104px) var(--lado); background: var(--verde); color: var(--escuro); }
 footer a { font-size: clamp(1.6rem, 6vw, 5rem); font-weight: 750; font-stretch: 118%; letter-spacing: -.03em; line-height: 1.1; }
 footer p { margin-top: 16px; }
 
