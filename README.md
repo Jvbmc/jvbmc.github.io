@@ -1,6 +1,6 @@
 # jvbmc.github.io
 
-Meu site: uma furadeira em ASCII, vetor e 3D ao mesmo tempo, ferramentas que rodam no navegador e meus apps funcionando dentro da página: **[jvbmc.github.io](https://jvbmc.github.io/)**.
+Meu site: uma furadeira em ASCII, vetor e 3D ao mesmo tempo, ferramentas que rodam no navegador e meu app Exame em Dia funcionando dentro da página: **[jvbmc.github.io](https://jvbmc.github.io/)**.
 
 - React e TypeScript, com Vite
 - Three.js para o 3D; SVG e Canvas para o vetor e o ASCII
@@ -17,4 +17,4 @@ npm run dev
 npm test
 ```
 
-Para incluir um projeto, edite `src/conteudo.ts` e coloque a captura de tela em `public/apps/`.
+O texto e os links ficam em `src/conteudo.ts`.

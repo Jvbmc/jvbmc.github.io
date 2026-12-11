@@ -68,13 +68,6 @@ h1 span { display: inline-block; white-space: pre; font-variation-settings: 'wdt
     .buraco { animation: furar linear both; animation-timeline: --entrada; animation-range: contain 0% contain 100%; }
     @keyframes furar { to { clip-path: circle(125vmax at var(--x, 80%) calc(var(--y, 50%) + 100vh)); } }
   }
-
-  ::view-transition-old(root) { animation: none; }
-  ::view-transition-new(root) { animation: abrir .6s var(--ease-in-out); }
-  @keyframes abrir {
-    from { clip-path: circle(0 at var(--clique, 50% 50%)); }
-    to { clip-path: circle(150vmax at var(--clique, 50% 50%)); }
-  }
 }
 
 /* Oficina */
@@ -104,17 +97,13 @@ h1 span { display: inline-block; white-space: pre; font-variation-settings: 'wdt
 .pista { border-bottom: 2px solid var(--escuro); padding-bottom: 6px; }
 .broca { width: 64px; height: 20px; background: repeating-linear-gradient(115deg, #10242b 0 5px, #7c8b92 5px 10px); clip-path: polygon(0 0, 78% 0, 100% 50%, 78% 100%, 0 100%); }
 
-/* Projetos: a seção veste a cor do app escolhido. */
-.palco { --cor: #0b5c6b; --sobre: #fff; overflow-x: clip; background: var(--cor); color: var(--sobre); }
-.palco[data-app='tarefas'] { --cor: #ffeb3b; --sobre: #10242b; }
-.palco[data-app='login'] { --cor: #00aaff; --sobre: #061a26; }
+/* Projeto: a seção usa a cor do próprio app. */
+.palco { overflow-x: clip; background: #0b5c6b; color: #fff; }
 .vitrine { display: grid; grid-template-columns: minmax(0, 1fr) 320px; grid-template-rows: auto 1fr; gap: 32px clamp(32px, 7vw, 110px); max-width: 1240px; margin: auto; padding: clamp(48px, 6vw, 88px) var(--lado); }
 .apresentacao p { margin-top: 16px; font-size: 1.15rem; max-width: 46ch; }
-.opcoes { display: flex; flex-wrap: wrap; gap: 8px; }
-.opcoes button { min-height: 44px; padding: 8px 18px; border: 2px solid currentColor; border-radius: 12px; background: none; font-weight: 600; }
-.opcoes button[aria-pressed='true'] { background: var(--sobre); border-color: var(--sobre); color: var(--cor); }
-.detalhes { margin-block: 20px; max-width: 54ch; min-height: 8em; }
-.nota { margin-top: 8px; font-weight: 650; }
+.detalhes { margin-bottom: 20px; max-width: 54ch; }
+.partes { margin: 16px 0 0 1.2em; font-weight: 600; }
+.partes li + li { margin-top: 4px; }
 .data { margin-top: 8px; font-size: .9rem; }
 .links { display: flex; flex-wrap: wrap; gap: 4px 24px; }
 .links a, .provas a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
@@ -138,7 +127,6 @@ footer p { margin-top: 16px; }
 @media (max-width: 680px) {
   .vitrine { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; gap: 24px; }
   .celular { grid-column: 1; grid-row: auto; justify-self: center; }
-  .detalhes { min-height: 0; }
   .provas li { grid-template-columns: minmax(0, 1fr) auto; gap: 2px 16px; }
   .provas li > :not(a) { grid-column: 1; }
   .provas li a { grid-column: 2; grid-row: 1 / 4; }

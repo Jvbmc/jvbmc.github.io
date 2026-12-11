@@ -18,27 +18,23 @@ afterEach(() => {
   vi.unstubAllGlobals()
 })
 
-test('roda o app escolhido e volta para a imagem ao trocar', () => {
+test('roda o app na página ao tocar em usar', () => {
   render(<App />)
-  fireEvent.click(screen.getByRole('button', { name: 'Gerenciador de Tarefas' }))
   fireEvent.click(screen.getByRole('button', { name: 'Usar o app' }))
-  expect(screen.getByTitle('Gerenciador de Tarefas').getAttribute('src')).toBe('https://jvbmc.github.io/gerenciador/')
-
-  fireEvent.click(screen.getByRole('button', { name: 'Tela de Login' }))
-  expect(document.querySelector('iframe')).toBeNull()
+  expect(screen.getByTitle('Exame em Dia').getAttribute('src')).toBe('https://jvbmc.github.io/exame-em-dia/')
 })
 
 test('troca e lembra o idioma', () => {
   render(<App />)
   fireEvent.click(screen.getByRole('button', { name: 'English' }))
-  expect(screen.getByRole('heading', { name: 'My apps run right here' })).toBeTruthy()
+  expect(screen.getByRole('heading', { name: 'My project runs right here' })).toBeTruthy()
   expect(document.documentElement.lang).toBe('en')
   expect(localStorage.getItem('idioma')).toBe('en')
 })
 
 test('mostra a data do repositório quando a API responde', async () => {
   vi.stubGlobal('fetch', vi.fn(() => Promise.resolve({
-    ok: true, json: () => Promise.resolve([{ name: 'exame-em-dia', pushed_at: '2026-12-10T18:00:00Z' }]),
+    ok: true, json: () => Promise.resolve({ pushed_at: '2026-12-10T18:00:00Z' }),
   })))
   render(<App />)
   expect(await screen.findByText(/10 de dezembro de 2026/)).toBeTruthy()

@@ -3,43 +3,22 @@ type Texto = Record<Idioma, string>
 
 export const PERFIL = 'https://github.com/Jvbmc'
 
-export const projetos = [
-  {
-    id: 'exame',
-    repo: 'exame-em-dia',
-    url: 'https://jvbmc.github.io/exame-em-dia/',
-    feitoCom: 'Flutter, Node.js, PostgreSQL',
-    nome: { pt: 'Exame em Dia', en: 'Exame em Dia' },
-    resumo: {
-      pt: 'Mostra a evolução de exames laboratoriais, com app, API e banco de dados. Os dados são fictícios: toque em “Ver demonstração”.',
-      en: 'Tracks lab results over time, with an app, an API and a database. The data is fictional: tap “Ver demonstração”.',
-    },
+export const projeto = {
+  repo: 'exame-em-dia',
+  url: 'https://jvbmc.github.io/exame-em-dia/',
+  nome: 'Exame em Dia',
+  resumo: {
+    pt: 'Um app para acompanhar a evolução de exames de sangue. Ele junta, num projeto só, tudo o que eu vinha praticando separado: login, banco de dados, API e telas que funcionam no celular e no computador.',
+    en: 'An app to follow blood test results over time. It brings together everything I had been practicing separately: login, a database, an API and screens that work on phone and desktop.',
   },
-  {
-    id: 'tarefas',
-    repo: 'gerenciador',
-    url: 'https://jvbmc.github.io/gerenciador/',
-    feitoCom: 'Flutter, SQLite',
-    nome: { pt: 'Gerenciador de Tarefas', en: 'Task Manager' },
-    resumo: {
-      pt: 'Adiciona, conclui e exclui tarefas. Tudo fica salvo no próprio aparelho.',
-      en: 'Add, complete and delete tasks. Everything is saved on the device.',
-    },
+  partes: {
+    pt: ['App em Flutter com gráfico interativo', 'API em Node.js no padrão de saúde FHIR', 'Login e banco PostgreSQL no Supabase, com cada pessoa vendo só os próprios dados', 'Testes e publicação automática'],
+    en: ['Flutter app with an interactive chart', 'Node.js API using the FHIR health standard', 'Login and PostgreSQL on Supabase, each person sees only their own data', 'Tests and automatic deployment'],
   },
-  {
-    id: 'login',
-    repo: 'Tela-de-Login-FLutter',
-    url: 'https://tela-login-flutter.web.app',
-    feitoCom: 'Flutter, Firebase',
-    nome: { pt: 'Tela de Login', en: 'Login Screen' },
-    resumo: {
-      pt: 'Cadastro e login de usuários com Firebase, incluindo validação e mensagens de erro.',
-      en: 'User sign-up and login with Firebase, including validation and error messages.',
-    },
-  },
-] as const
+}
 
 const site: Texto = { pt: 'Este site', en: 'This website' }
+const exame: Texto = { pt: 'Exame em Dia', en: 'Exame em Dia' }
 const codigoDoSite = `${PERFIL}/jvbmc.github.io/blob/main/src`
 
 export const provas: { tecnologia: Texto; uso: Texto; projeto: Texto; link: string }[] = [
@@ -65,33 +44,28 @@ export const provas: { tecnologia: Texto; uso: Texto; projeto: Texto; link: stri
   },
   {
     tecnologia: { pt: 'Flutter e Dart', en: 'Flutter and Dart' },
-    uso: { pt: 'Navegação entre telas, estado e listas', en: 'Screen navigation, state and lists' },
-    projeto: projetos[1].nome, link: `${PERFIL}/gerenciador/blob/main/lib/main.dart`,
+    uso: { pt: 'Gráfico interativo, animações e versão para computador', en: 'Interactive chart, animations and a desktop layout' },
+    projeto: exame, link: `${PERFIL}/exame-em-dia/blob/main/lib/features/exames/telas/evolucao_indicador.dart`,
   },
   {
-    tecnologia: { pt: 'SQLite', en: 'SQLite' },
-    uso: { pt: 'Criar, ler, atualizar e excluir no banco local', en: 'Create, read, update and delete in a local database' },
-    projeto: projetos[1].nome, link: `${PERFIL}/gerenciador/blob/main/lib/database/banco_dados.dart`,
-  },
-  {
-    tecnologia: { pt: 'Firebase', en: 'Firebase' },
-    uso: { pt: 'Login por e-mail e tratamento de erros', en: 'Email login and error handling' },
-    projeto: projetos[2].nome, link: `${PERFIL}/Tela-de-Login-FLutter/blob/main/login_local/lib/telas/login.dart`,
+    tecnologia: { pt: 'Supabase', en: 'Supabase' },
+    uso: { pt: 'Login com e-mail e senha', en: 'Email and password login' },
+    projeto: exame, link: `${PERFIL}/exame-em-dia/blob/main/lib/features/acesso/entrar.dart`,
   },
   {
     tecnologia: { pt: 'Node.js', en: 'Node.js' },
     uso: { pt: 'API REST no padrão de saúde FHIR', en: 'REST API using the FHIR health standard' },
-    projeto: projetos[0].nome, link: `${PERFIL}/exame-em-dia/blob/main/api/app.js`,
+    projeto: exame, link: `${PERFIL}/exame-em-dia/blob/main/api/app.js`,
   },
   {
     tecnologia: { pt: 'PostgreSQL', en: 'PostgreSQL' },
     uso: { pt: 'Cada paciente acessa só os próprios exames', en: 'Each patient can only read their own results' },
-    projeto: projetos[0].nome, link: `${PERFIL}/exame-em-dia/blob/main/supabase/1_tabela.sql`,
+    projeto: exame, link: `${PERFIL}/exame-em-dia/blob/main/supabase/1_tabela.sql`,
   },
   {
     tecnologia: { pt: 'GitHub Actions', en: 'GitHub Actions' },
     uso: { pt: 'Testes e publicação a cada mudança', en: 'Tests and deployment on every change' },
-    projeto: projetos[0].nome, link: `${PERFIL}/exame-em-dia/blob/main/.github/workflows/publicar.yml`,
+    projeto: exame, link: `${PERFIL}/exame-em-dia/blob/main/.github/workflows/publicar.yml`,
   },
   {
     tecnologia: { pt: 'IA no desenvolvimento', en: 'AI-assisted development' },
@@ -103,7 +77,7 @@ export const provas: { tecnologia: Texto; uso: Texto; projeto: Texto; link: stri
 export const textos = {
   pt: {
     intro: 'Minha base é web. Agora estudo JavaScript e Flutter.',
-    projetos: 'Projetos', tecnologias: 'Tecnologias', trocar: 'English',
+    projetos: 'Projeto', tecnologias: 'Tecnologias', trocar: 'English',
     vetor: 'Vetor', furadeira: 'Furadeira em 3D, com a broca girando',
     divisas: ['Divisa entre ASCII e vetor', 'Divisa entre vetor e 3D'],
     falhou3d: 'Este navegador não conseguiu abrir o 3D.',
@@ -112,15 +86,15 @@ export const textos = {
     asciiErro: 'Não consegui abrir essa imagem. Tente um arquivo JPG ou PNG.',
     curvaTitulo: 'Desenhe um movimento', curvaPonto: 'Ponto', tocar: 'Repetir', suave: 'Suave', pulo: 'Pulo', freada: 'Freada',
     copiar: 'Copiar', copiado: 'Copiado', naoCopiou: 'Não copiou',
-    projetosTitulo: 'Meus apps funcionam aqui dentro',
-    projetosIntro: 'Escolha um e use no celular desta página.',
-    escolha: 'Escolha um app', abrir: 'Usar o app', telaCheia: 'Abrir em outra aba', codigo: 'Ver código', baixar: 'Baixar para Android',
+    projetosTitulo: 'Meu projeto funciona aqui dentro',
+    projetosIntro: 'Toque em “Usar o app” e depois em “Ver demonstração”. Os dados são fictícios.',
+    abrir: 'Usar o app', telaCheia: 'Abrir em outra aba', codigo: 'Ver código', baixar: 'Baixar para Android',
     tela: 'Tela do app', atualizado: 'Código atualizado em',
     provas: 'Cada tecnologia leva ao código', vejaCodigo: 'Código',
   },
   en: {
     intro: 'Web is my foundation. Now I’m learning JavaScript and Flutter.',
-    projetos: 'Projects', tecnologias: 'Technologies', trocar: 'Português',
+    projetos: 'Project', tecnologias: 'Technologies', trocar: 'Português',
     vetor: 'Vector', furadeira: '3D drill with a spinning bit',
     divisas: ['Divider between ASCII and vector', 'Divider between vector and 3D'],
     falhou3d: 'This browser couldn’t open the 3D view.',
@@ -129,9 +103,9 @@ export const textos = {
     asciiErro: 'Couldn’t open that image. Try a JPG or PNG file.',
     curvaTitulo: 'Draw a movement', curvaPonto: 'Point', tocar: 'Replay', suave: 'Smooth', pulo: 'Bounce', freada: 'Brake',
     copiar: 'Copy', copiado: 'Copied', naoCopiou: 'Not copied',
-    projetosTitulo: 'My apps run right here',
-    projetosIntro: 'Pick one and use it on the phone. The apps are in Portuguese.',
-    escolha: 'Pick an app', abrir: 'Use the app', telaCheia: 'Open in a new tab', codigo: 'View code', baixar: 'Download for Android',
+    projetosTitulo: 'My project runs right here',
+    projetosIntro: 'Tap “Use the app”, then “Ver demonstração”. The data is fictional and the app is in Portuguese.',
+    abrir: 'Use the app', telaCheia: 'Open in a new tab', codigo: 'View code', baixar: 'Download for Android',
     tela: 'Screen of', atualizado: 'Code updated on',
     provas: 'Every technology links to its code', vejaCodigo: 'Code',
   },
