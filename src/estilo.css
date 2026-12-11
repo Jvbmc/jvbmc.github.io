@@ -1,0 +1,65 @@
+:root {
+  color-scheme: light dark;
+  --fundo: light-dark(#fff, #10191c);
+  --tinta: light-dark(#10242b, #e6eef0);
+  --suave: light-dark(#4a6069, #a3b8be);
+  --linha: light-dark(#d5e0e3, #2a4047);
+  --lado: max(5vw, 20px);
+}
+
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; background: var(--fundo); color: var(--tinta); font: 17px/1.55 'Archivo Variable', system-ui, sans-serif; }
+h1, h2, h3, p, ul { margin: 0; padding: 0; }
+h1, h2, .marca { font-stretch: 118%; font-weight: 750; letter-spacing: -.02em; }
+h1 { font-size: clamp(2.1rem, 4.6vw, 3.6rem); line-height: 1.05; text-wrap: balance; }
+h2 { font-size: clamp(1.7rem, 3vw, 2.4rem); line-height: 1.1; text-wrap: balance; }
+a { color: inherit; text-underline-offset: .25em; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+
+/* A página veste a cor do app escolhido. */
+.palco { overflow-x: clip; --cor: #0b5c6b; --sobre: #fff; background: var(--cor); color: var(--sobre); transition: background-color .25s ease-out; }
+.palco[data-app='tarefas'] { --cor: #ffeb3b; --sobre: #10242b; }
+.palco[data-app='login'] { --cor: #00aaff; --sobre: #061a26; }
+
+header { display: flex; justify-content: space-between; align-items: center; max-width: 1240px; margin: auto; padding: 16px var(--lado); }
+.marca { font-size: 1.25rem; text-decoration: none; padding-block: 8px; }
+.texto { background: none; border: 0; min-height: 44px; text-decoration: underline; text-underline-offset: .25em; }
+
+main { display: grid; grid-template-columns: minmax(0, 1fr) 320px; grid-template-rows: auto 1fr; gap: 32px clamp(32px, 7vw, 110px); max-width: 1240px; margin: auto; padding: 24px var(--lado) clamp(40px, 5vw, 72px); }
+.apresentacao { align-self: end; }
+.apresentacao p { margin-top: 16px; font-size: 1.15rem; max-width: 46ch; }
+.celular { grid-column: 2; grid-row: 1 / 3; }
+
+.opcoes { display: flex; flex-wrap: wrap; gap: 8px; }
+.opcoes button { min-height: 44px; padding: 8px 18px; border: 2px solid currentColor; border-radius: 12px; background: none; font-weight: 600; }
+.opcoes button[aria-pressed='true'] { background: var(--sobre, var(--tinta)); border-color: var(--sobre, var(--tinta)); color: var(--cor, var(--fundo)); }
+.detalhes { margin-block: 20px; max-width: 54ch; min-height: 8em; }
+.nota { margin-top: 8px; font-weight: 650; }
+.data { margin-top: 8px; font-size: .9rem; }
+.links { display: flex; flex-wrap: wrap; gap: 4px 24px; }
+.links a, .provas a, footer a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+
+.celular { position: relative; width: min(320px, 100%); aspect-ratio: 320 / 639; padding: 9px; border-radius: 37px; background: #0c1214; box-shadow: 18px 22px 0 rgb(0 0 0 / .16); }
+.celular img, .celular iframe { display: block; width: 100%; height: 100%; border: 0; border-radius: 28px; object-fit: cover; background: #fff; }
+.abrir { position: absolute; inset: auto 32px 34px; min-height: 54px; border: 0; border-radius: 14px; background: #0c1214; color: #fff; font-weight: 650; font-size: 1.05rem; transition: transform .15s ease-out; }
+.abrir:active { transform: scale(.97); }
+
+.provas { max-width: 1240px; margin: auto; padding: clamp(48px, 6vw, 88px) var(--lado); }
+.provas .opcoes { margin-block: 20px; }
+.provas ul { list-style: none; border-top: 2px solid var(--tinta); }
+.provas li { display: grid; grid-template-columns: 1.1fr 1.7fr 1fr auto; gap: 24px; align-items: center; padding-block: 14px; border-bottom: 1px solid var(--linha); }
+.provas h3 { font-size: 1.2rem; font-weight: 700; line-height: 1.2; }
+.onde { color: var(--suave); font-size: .95rem; line-height: 1.4; }
+
+footer { padding: 28px var(--lado); border-top: 1px solid var(--linha); text-align: center; }
+
+@media (max-width: 680px) {
+  main { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; gap: 24px; padding-top: 8px; }
+  .celular { grid-column: 1; grid-row: auto; justify-self: center; }
+  .detalhes { min-height: 0; }
+  .provas li { grid-template-columns: minmax(0, 1fr) auto; gap: 2px 16px; }
+  .provas li > :not(a) { grid-column: 1; }
+  .provas li a { grid-column: 2; grid-row: 1 / 4; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
