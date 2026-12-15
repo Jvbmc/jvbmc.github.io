@@ -2,6 +2,7 @@ export type Idioma = 'pt' | 'en'
 type Texto = Record<Idioma, string>
 
 export const PERFIL = 'https://github.com/Jvbmc'
+export const CAMERA = 'https://jvbmc.github.io/camera-ascii/'
 
 export const projeto = {
   repo: 'exame-em-dia',
@@ -91,6 +92,7 @@ export const textos = {
     asciiErro: 'Não consegui abrir essa imagem. Tente um arquivo JPG ou PNG.',
     curvaTitulo: 'Desenhe um movimento', curvaPonto: 'Ponto', tocar: 'Repetir', suave: 'Suave', pulo: 'Pulo', freada: 'Freada',
     copiar: 'Copiar', copiado: 'Copiado', naoCopiou: 'Não copiou',
+    cameraTitulo: 'Sua câmera em ASCII', cameraIntro: 'Colorida e em tempo real. Tire uma foto ou grave um GIF; a imagem não sai do seu aparelho.', ligarCamera: 'Ligar câmera',
     projetosTitulo: 'Meu projeto funciona aqui dentro',
     projetosIntro: 'Toque em “Usar o app” e depois em “Ver demonstração”. Os dados são fictícios.',
     abrir: 'Usar o app', telaCheia: 'Abrir em outra aba', codigo: 'Ver código', baixar: 'Baixar para Android',
@@ -108,6 +110,7 @@ export const textos = {
     asciiErro: 'Couldn’t open that image. Try a JPG or PNG file.',
     curvaTitulo: 'Draw a movement', curvaPonto: 'Point', tocar: 'Replay', suave: 'Smooth', pulo: 'Bounce', freada: 'Brake',
     copiar: 'Copy', copiado: 'Copied', naoCopiou: 'Not copied',
+    cameraTitulo: 'Your camera in ASCII', cameraIntro: 'In color and in real time. Take a photo or record a GIF; the image never leaves your device.', ligarCamera: 'Turn on camera',
     projetosTitulo: 'My project runs right here',
     projetosIntro: 'Tap “Use the app”, then “Ver demonstração”. The data is fictional and the app is in Portuguese.',
     abrir: 'Use the app', telaCheia: 'Open in a new tab', codigo: 'View code', baixar: 'Download for Android',

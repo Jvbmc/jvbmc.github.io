@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react'
 import { paraAscii, tinta } from './ascii'
-import { textos, type Idioma } from './conteudo'
+import { CAMERA, PERFIL, textos, type Idioma } from './conteudo'
 
 const COLUNAS = 84
 
@@ -227,12 +227,34 @@ function Curva({ idioma }: { idioma: Idioma }) {
   )
 }
 
+/** A câmera ASCII é um projeto à parte; aqui ela roda num iframe, carregado só no clique. */
+function Camera({ idioma }: { idioma: Idioma }) {
+  const t = textos[idioma]
+  const [ligada, setLigada] = useState(false)
+
+  return (
+    <article className="camera">
+      <h3>{t.cameraTitulo}</h3>
+      <p>{t.cameraIntro}</p>
+      <div className="papel tela-camera">
+        {ligada
+          ? <iframe src={`${CAMERA}?auto`} title={t.cameraTitulo} allow="camera; fullscreen" />
+          : <button type="button" className="acao" onClick={() => setLigada(true)}>{t.ligarCamera}</button>}
+      </div>
+      <div className="controles">
+        <a className="acao" href={CAMERA}>{t.telaCheia}</a>
+        <a className="acao" href={`${PERFIL}/camera-ascii`}>{t.codigo}</a>
+      </div>
+    </article>
+  )
+}
+
 export function Oficina({ idioma }: { idioma: Idioma }) {
   return (
     <section className="oficina">
       <div className="miolo">
         <h2>{textos[idioma].oficina}</h2>
-        <div className="bancada"><Ascii idioma={idioma} /><Curva idioma={idioma} /></div>
+        <div className="bancada"><Ascii idioma={idioma} /><Curva idioma={idioma} /><Camera idioma={idioma} /></div>
       </div>
     </section>
   )

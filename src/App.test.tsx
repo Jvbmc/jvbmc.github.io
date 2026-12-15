@@ -24,6 +24,13 @@ test('roda o app na página ao tocar em usar', () => {
   expect(screen.getByTitle('Exame em Dia').getAttribute('src')).toBe('https://jvbmc.github.io/exame-em-dia/')
 })
 
+test('a câmera ASCII só carrega depois do clique', () => {
+  render(<App />)
+  expect(screen.queryByTitle('Sua câmera em ASCII')).toBeNull()
+  fireEvent.click(screen.getByRole('button', { name: 'Ligar câmera' }))
+  expect(screen.getByTitle('Sua câmera em ASCII').getAttribute('src')).toBe('https://jvbmc.github.io/camera-ascii/?auto')
+})
+
 test('troca e lembra o idioma', () => {
   render(<App />)
   fireEvent.click(screen.getByRole('button', { name: 'English' }))
