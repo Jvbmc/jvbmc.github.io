@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { PERFIL, projeto, textos, type Idioma } from './conteudo'
+import { PERFIL, clinica, projeto, textos, type Idioma } from './conteudo'
 
 function useDataDoRepo(repo: string) {
   const [data, setData] = useState<string>()
@@ -24,7 +24,7 @@ export function Projetos({ idioma }: { idioma: Idioma }) {
   const repo = `${PERFIL}/${projeto.repo}`
 
   return (
-    <section className="palco" id="projetos">
+    <section className="palco" id="projetos" tabIndex={-1}>
       <div className="vitrine">
         <div className="apresentacao">
           <h2>{t.projetosTitulo}</h2>
@@ -57,6 +57,44 @@ export function Projetos({ idioma }: { idioma: Idioma }) {
                 <button type="button" className="abrir" onClick={() => setRodando(true)}>{t.abrir}</button>
               </>}
         </div>
+      </div>
+    </section>
+  )
+}
+
+export function Clinica({ idioma }: { idioma: Idioma }) {
+  const t = textos[idioma]
+  const data = useDataDoRepo(clinica.repo)
+
+  return (
+    <section className="palco clinica">
+      <div className="vitrine larga">
+        <div className="apresentacao">
+          <h2>{t.clinicaTitulo}</h2>
+          <p>{t.clinicaIntro}</p>
+        </div>
+
+        <div className="escolha">
+          <div className="detalhes">
+            <p>{clinica.resumo[idioma]}</p>
+            <ul className="partes">
+              {clinica.partes[idioma].map(parte => <li key={parte}>{parte}</li>)}
+            </ul>
+            {data && (
+              <p className="data">{t.atualizado}{' '}
+                {new Date(data).toLocaleDateString(idioma === 'pt' ? 'pt-BR' : 'en-US', { dateStyle: 'long' })}</p>
+            )}
+          </div>
+          <div className="links">
+            <a href={clinica.url}>{t.entrar}</a>
+            <a href={clinica.apresentacao}>{t.verApresentacao}</a>
+            <a href={`${PERFIL}/${clinica.repo}`}>{t.codigo}</a>
+          </div>
+        </div>
+
+        <a className="janela" href={clinica.url}>
+          <img src="/apps/clinica.webp" width="2560" height="1600" loading="lazy" alt={`${t.telaClinica}, ${clinica.nome}`} />
+        </a>
       </div>
     </section>
   )

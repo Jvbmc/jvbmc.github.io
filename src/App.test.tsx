@@ -44,7 +44,7 @@ test('mostra a data do repositório quando a API responde', async () => {
     ok: true, json: () => Promise.resolve({ pushed_at: '2026-12-10T18:00:00Z' }),
   })))
   render(<App />)
-  expect(await screen.findByText(/10 de dezembro de 2026/)).toBeTruthy()
+  expect((await screen.findAllByText(/10 de dezembro de 2026/)).length).toBe(2)
 })
 
 test('as setas movem a divisa sem passar da outra', async () => {
@@ -69,4 +69,18 @@ test('o modo pixels troca o texto por imagem e oferece baixar', () => {
   const ferramenta = within(document.querySelector('.ascii')!.closest('article')!)
   expect(ferramenta.getByRole('button', { name: 'Baixar imagem' })).toBeTruthy()
   expect(ferramenta.queryByRole('button', { name: 'Copiar' })).toBeNull()
+})
+
+test('mostra a clínica com link para a simulação', () => {
+  render(<App />)
+  expect(screen.getByRole('link', { name: 'Entrar na simulação' }).getAttribute('href')).toBe('https://jvbmc.github.io/sistema-clinica/app.html')
+})
+
+test('link interno rola sem deixar # no endereço', () => {
+  const rolar = vi.fn()
+  Element.prototype.scrollIntoView = rolar
+  render(<App />)
+  fireEvent.click(screen.getByRole('link', { name: 'Tecnologias' }))
+  expect(rolar).toHaveBeenCalled()
+  expect(location.hash).toBe('')
 })

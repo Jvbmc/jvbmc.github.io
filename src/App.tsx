@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Abertura } from './Abertura'
 import { PERFIL, provas, textos, type Idioma } from './conteudo'
 import { Oficina } from './Oficina'
-import { Projetos } from './Projetos'
+import { Clinica, Projetos } from './Projetos'
 
 function idiomaInicial(): Idioma {
   const salvo = localStorage.getItem('idioma')
@@ -25,15 +25,14 @@ export function App() {
         <Abertura idioma={idioma} trocarIdioma={setIdioma} />
         <Oficina idioma={idioma} />
         <Projetos idioma={idioma} />
-        <section className="provas" id="tecnologias">
+        <Clinica idioma={idioma} />
+        <section className="provas" id="tecnologias" tabIndex={-1}>
           <h2>{t.provas}</h2>
           <ul>
             {provas.map(p => (
               <li key={p.tecnologia.pt}>
                 <h3>{p.tecnologia[idioma]}</h3>
                 <p>{p.uso[idioma]}</p>
-                <p className="onde">{p.projeto[idioma]}</p>
-                <a href={p.link} aria-label={`${t.vejaCodigo}: ${p.tecnologia[idioma]}`}>{t.vejaCodigo}</a>
               </li>
             ))}
           </ul>

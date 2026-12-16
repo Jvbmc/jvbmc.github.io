@@ -18,72 +18,81 @@ export const projeto = {
   },
 }
 
-const site: Texto = { pt: 'Este site', en: 'This website' }
-const exame: Texto = { pt: 'Exame em Dia', en: 'Exame em Dia' }
-const codigoDoSite = `${PERFIL}/jvbmc.github.io/blob/main/src`
+export const clinica = {
+  repo: 'sistema-clinica',
+  url: 'https://jvbmc.github.io/sistema-clinica/app.html',
+  apresentacao: 'https://jvbmc.github.io/sistema-clinica/',
+  nome: 'Clínica Bem-Estar',
+  resumo: {
+    pt: 'Um sistema completo para uma clínica pequena: agenda da recepção, triagem com classificação de risco, prontuário com assinatura, portal do paciente e indicadores do gestor. Troque de papel no menu do seu nome e veja o mesmo paciente passar por todos.',
+    en: 'A complete system for a small clinic: front desk schedule, triage with risk rating, signed medical records, a patient portal and manager dashboards. Switch roles from the menu under your name and follow the same patient through each one.',
+  },
+  partes: {
+    pt: ['React e TypeScript, com cinco papéis e telas próprias para cada um', 'Postgres no Supabase com RLS por papel e auditoria de quem abre o prontuário', 'Atendimento assinado não muda mais: correção só por adendo', 'Testes de banco com pgTAP e testes das telas com Vitest'],
+    en: ['React and TypeScript, five roles with their own screens', 'Postgres on Supabase with per-role RLS and an audit of who opens each record', 'A signed visit can no longer change: fixes go in as addenda', 'Database tests with pgTAP and UI tests with Vitest'],
+  },
+}
 
-export const provas: { tecnologia: Texto; uso: Texto; projeto: Texto; link: string }[] = [
+
+export const provas: { tecnologia: Texto; uso: Texto }[] = [
   {
     tecnologia: { pt: 'HTML e CSS', en: 'HTML and CSS' },
     uso: { pt: 'Animação ligada à rolagem, layout responsivo e modo escuro', en: 'Scroll-driven animation, responsive layout and dark mode' },
-    projeto: site, link: `${codigoDoSite}/estilo.css`,
   },
   {
     tecnologia: { pt: 'React e TypeScript', en: 'React and TypeScript' },
     uso: { pt: 'Componentes, dois idiomas e dados da API do GitHub', en: 'Components, two languages and GitHub API data' },
-    projeto: site, link: `${codigoDoSite}/Projetos.tsx`,
   },
   {
     tecnologia: { pt: 'Three.js', en: 'Three.js' },
     uso: { pt: 'Modelo 3D montado só com código', en: '3D model built entirely in code' },
-    projeto: site, link: `${codigoDoSite}/furadeira.ts`,
   },
   {
     tecnologia: { pt: 'SVG e Canvas', en: 'SVG and Canvas' },
     uso: { pt: 'Editor de curvas e conversor de imagem em ASCII', en: 'Curve editor and image to ASCII converter' },
-    projeto: site, link: `${codigoDoSite}/Oficina.tsx`,
   },
   {
     tecnologia: { pt: 'Flutter e Dart', en: 'Flutter and Dart' },
     uso: { pt: 'Gráfico interativo, animações e versão para computador', en: 'Interactive chart, animations and a desktop layout' },
-    projeto: exame, link: `${PERFIL}/exame-em-dia/blob/main/lib/features/exames/telas/evolucao_indicador.dart`,
   },
   {
     tecnologia: { pt: 'SQLite', en: 'SQLite' },
     uso: { pt: 'Banco local: criar, ler, atualizar e excluir', en: 'Local database: create, read, update and delete' },
-    projeto: { pt: 'Gerenciador de Tarefas', en: 'Task Manager' }, link: `${PERFIL}/gerenciador/blob/main/lib/database/banco_dados.dart`,
   },
   {
     tecnologia: { pt: 'Supabase', en: 'Supabase' },
     uso: { pt: 'Login com e-mail e senha', en: 'Email and password login' },
-    projeto: exame, link: `${PERFIL}/exame-em-dia/blob/main/lib/features/acesso/entrar.dart`,
   },
   {
     tecnologia: { pt: 'Node.js', en: 'Node.js' },
     uso: { pt: 'API REST no padrão de saúde FHIR', en: 'REST API using the FHIR health standard' },
-    projeto: exame, link: `${PERFIL}/exame-em-dia/blob/main/api/app.js`,
   },
   {
     tecnologia: { pt: 'PostgreSQL', en: 'PostgreSQL' },
     uso: { pt: 'Cada paciente acessa só os próprios exames', en: 'Each patient can only read their own results' },
-    projeto: exame, link: `${PERFIL}/exame-em-dia/blob/main/supabase/1_tabela.sql`,
+  },
+  {
+    tecnologia: { pt: 'PostgreSQL e RLS', en: 'PostgreSQL and RLS' },
+    uso: { pt: 'Cada papel da clínica vê só o que lhe cabe, e toda leitura de prontuário fica registrada', en: 'Each clinic role sees only what it needs, and every record read is logged' },
+  },
+  {
+    tecnologia: { pt: 'pgTAP', en: 'pgTAP' },
+    uso: { pt: 'Testes das permissões direto no banco', en: 'Permission tests run inside the database' },
   },
   {
     tecnologia: { pt: 'GitHub Actions', en: 'GitHub Actions' },
     uso: { pt: 'Testes e publicação a cada mudança', en: 'Tests and deployment on every change' },
-    projeto: exame, link: `${PERFIL}/exame-em-dia/blob/main/.github/workflows/publicar.yml`,
   },
   {
     tecnologia: { pt: 'IA no desenvolvimento', en: 'AI-assisted development' },
     uso: { pt: 'Claude Code para planejar, programar, testar e revisar', en: 'Claude Code for planning, coding, testing and review' },
-    projeto: site, link: `${PERFIL}/jvbmc.github.io`,
   },
 ]
 
 export const textos = {
   pt: {
     intro: 'Desenvolvedor web e mobile, apaixonado por programação e sempre estudando. Crio sites e apps da interface ao banco de dados.',
-    projetos: 'Projeto', tecnologias: 'Tecnologias', trocar: 'Idioma',
+    projetos: 'Projetos', tecnologias: 'Tecnologias', trocar: 'Idioma',
     vetor: 'Vetor', furadeira: 'Furadeira em 3D, com a broca girando',
     divisas: ['Divisa entre ASCII e vetor', 'Divisa entre vetor e 3D'],
     falhou3d: 'Este navegador não conseguiu abrir o 3D.',
@@ -96,12 +105,15 @@ export const textos = {
     projetosTitulo: 'Meu projeto funciona aqui dentro',
     projetosIntro: 'Toque em “Usar o app” e depois em “Ver demonstração”. Os dados são fictícios.',
     abrir: 'Usar o app', telaCheia: 'Abrir em outra aba', codigo: 'Ver código', baixar: 'Baixar para Android',
+    clinicaTitulo: 'Um sistema de clínica, da recepção ao prontuário',
+    clinicaIntro: 'Funciona no navegador, sem conta. Os dados são fictícios e ficam só na sua aba.',
+    entrar: 'Entrar na simulação', verApresentacao: 'Ver apresentação', telaClinica: 'Agenda do dia da recepção',
     tela: 'Tela do app', atualizado: 'Código atualizado em',
-    provas: 'Cada tecnologia leva ao código', vejaCodigo: 'Código',
+    provas: 'Tecnologias que uso',
   },
   en: {
     intro: 'Web and mobile developer, passionate about programming and always learning. I build sites and apps from UI to database.',
-    projetos: 'Project', tecnologias: 'Technologies', trocar: 'Language',
+    projetos: 'Projects', tecnologias: 'Technologies', trocar: 'Language',
     vetor: 'Vector', furadeira: '3D drill with a spinning bit',
     divisas: ['Divider between ASCII and vector', 'Divider between vector and 3D'],
     falhou3d: 'This browser couldn’t open the 3D view.',
@@ -114,7 +126,10 @@ export const textos = {
     projetosTitulo: 'My project runs right here',
     projetosIntro: 'Tap “Use the app”, then “Ver demonstração”. The data is fictional and the app is in Portuguese.',
     abrir: 'Use the app', telaCheia: 'Open in a new tab', codigo: 'View code', baixar: 'Download for Android',
+    clinicaTitulo: 'A clinic system, from front desk to medical record',
+    clinicaIntro: 'Runs in the browser, no account needed. The data is fictional and stays in your tab. The app is in Portuguese.',
+    entrar: 'Open the simulation', verApresentacao: 'See the overview', telaClinica: 'The front desk’s daily schedule',
     tela: 'Screen of', atualizado: 'Code updated on',
-    provas: 'Every technology links to its code', vejaCodigo: 'Code',
+    provas: 'Technologies I use',
   },
 }
