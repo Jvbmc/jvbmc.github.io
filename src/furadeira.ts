@@ -172,7 +172,7 @@ export function montar(palco: HTMLElement) {
     const tempo = Math.min((agora - anterior) / 1000, 0.05)
     anterior = agora
 
-    const parado = semMovimento.matches
+    const parado = semMovimento.matches || document.documentElement.hasAttribute('data-parado')
     velocidade += (Math.abs(scrollY - rolagem) * 0.6 - velocidade) * 0.12
     rolagem = scrollY
     if (!parado) mandril.rotation.x += tempo * (2 + velocidade)

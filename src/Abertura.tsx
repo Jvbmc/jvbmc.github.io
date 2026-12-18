@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type MouseEvent, type PointerEvent } from 'react'
+import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type MouseEvent, type PointerEvent, type ReactNode } from 'react'
 import { textos, type Idioma } from './conteudo'
 
 const NOME = 'João Bento'
@@ -12,7 +12,7 @@ function irPara(e: MouseEvent<HTMLAnchorElement>) {
   alvo.focus({ preventScroll: true })
 }
 
-export function Abertura({ idioma, trocarIdioma }: { idioma: Idioma; trocarIdioma: (novo: Idioma) => void }) {
+export function Abertura({ idioma, trocarIdioma, aoVivo }: { idioma: Idioma; trocarIdioma: (novo: Idioma) => void; aoVivo: ReactNode }) {
   const t = textos[idioma]
   const palco = useRef<HTMLDivElement>(null)
   const [divisas, setDivisas] = useState([100, 100])
@@ -55,6 +55,7 @@ export function Abertura({ idioma, trocarIdioma }: { idioma: Idioma; trocarIdiom
     <div className="entrada">
       <div className="abertura">
         <header>
+          {aoVivo}
           <a href="#projetos" onClick={irPara}>{t.projetos}</a>
           <a href="#tecnologias" onClick={irPara}>{t.tecnologias}</a>
           <div className="idiomas" role="group" aria-label={t.trocar}>

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { Rotulo } from './Folha'
 import { PERFIL, clinica, projeto, textos, type Idioma } from './conteudo'
 
 function useDataDoRepo(repo: string) {
@@ -27,6 +28,7 @@ export function Projetos({ idioma }: { idioma: Idioma }) {
     <section className="palco" id="projetos" tabIndex={-1}>
       <div className="vitrine">
         <div className="apresentacao">
+          <Rotulo n={3} nome={projeto.nome} idioma={idioma} />
           <h2>{t.projetosTitulo}</h2>
           <p>{t.projetosIntro}</p>
         </div>
@@ -70,6 +72,7 @@ export function Clinica({ idioma }: { idioma: Idioma }) {
     <section className="palco clinica">
       <div className="vitrine larga">
         <div className="apresentacao">
+          <Rotulo n={4} nome={clinica.nome} idioma={idioma} />
           <h2>{t.clinicaTitulo}</h2>
           <p>{t.clinicaIntro}</p>
         </div>

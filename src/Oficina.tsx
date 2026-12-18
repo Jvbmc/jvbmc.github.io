@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react'
 import { paraAscii, tinta } from './ascii'
+import { Rotulo } from './Folha'
 import { CAMERA, PERFIL, textos, type Idioma } from './conteudo'
 
 const COLUNAS = 84
@@ -253,6 +254,7 @@ export function Oficina({ idioma }: { idioma: Idioma }) {
   return (
     <section className="oficina">
       <div className="miolo">
+        <Rotulo n={2} nome={textos[idioma].oficinaCurto} idioma={idioma} />
         <h2>{textos[idioma].oficina}</h2>
         <div className="bancada"><Ascii idioma={idioma} /><Curva idioma={idioma} /><Camera idioma={idioma} /></div>
       </div>

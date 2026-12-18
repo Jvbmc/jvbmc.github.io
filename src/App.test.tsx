@@ -2,6 +2,7 @@ import { cleanup, fireEvent, render, screen, within } from '@testing-library/rea
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 import { App } from './App'
 import { paraAscii } from './ascii'
+import { haQuanto } from './AoVivo'
 
 // O jsdom não tem WebGL nem canvas.
 vi.mock('./furadeira', () => ({ montar: () => () => {} }))
@@ -83,4 +84,44 @@ test('link interno rola sem deixar # no endereço', () => {
   fireEvent.click(screen.getByRole('link', { name: 'Tecnologias' }))
   expect(rolar).toHaveBeenCalled()
   expect(location.hash).toBe('')
+})
+
+test('digitar jvbmc abre a área de trabalho, e o ícone abre o app numa janela', () => {
+  render(<App />)
+  for (const tecla of 'jvbmc') fireEvent.keyDown(window, { key: tecla })
+  const mesa = within(screen.getByRole('dialog', { name: 'Área de trabalho' }))
+  fireEvent.click(mesa.getByRole('button', { name: /Clínica Bem-Estar/ }))
+  expect(mesa.getByTitle('Clínica Bem-Estar').getAttribute('src')).toBe('https://jvbmc.github.io/sistema-clinica/app.html')
+  fireEvent.click(mesa.getByRole('button', { name: 'Fechar Clínica Bem-Estar' }))
+  expect(mesa.queryByTitle('Clínica Bem-Estar')).toBeNull()
+  fireEvent.click(mesa.getByRole('button', { name: 'Voltar ao site' }))
+  expect(screen.queryByRole('dialog')).toBeNull()
+})
+
+test('o carimbo também abre a área de trabalho', () => {
+  render(<App />)
+  fireEvent.click(screen.getByRole('button', { name: 'Abrir' }))
+  expect(screen.getByRole('dialog', { name: 'Área de trabalho' })).toBeTruthy()
+})
+
+test('pausar animações marca a página e é lembrado', () => {
+  render(<App />)
+  fireEvent.click(screen.getByRole('button', { name: 'Pausar animações' }))
+  expect(document.documentElement.hasAttribute('data-parado')).toBe(true)
+  expect(localStorage.getItem('parado')).toBe('1')
+})
+
+test('a faixa ao vivo mostra o último push público', async () => {
+  vi.stubGlobal('fetch', vi.fn(() => Promise.resolve({
+    ok: true, json: () => Promise.resolve([{ type: 'WatchEvent' }, { type: 'PushEvent', repo: { name: 'Jvbmc/exame-em-dia' }, created_at: new Date().toISOString() }]),
+  })))
+  render(<App />)
+  expect(await screen.findByText(/último push .* exame-em-dia/)).toBeTruthy()
+})
+
+test('tempo relativo usa a maior unidade que cabe', () => {
+  const agora = new Date('2026-12-18T12:00:00Z')
+  expect(haQuanto(new Date('2026-12-18T09:00:00Z'), agora, 'pt')).toBe('há 3 horas')
+  expect(haQuanto(new Date('2026-12-16T12:00:00Z'), agora, 'en')).toBe('2 days ago')
+  expect(haQuanto(new Date('2026-12-18T11:59:40Z'), agora, 'pt')).toBe('agora')
 })
