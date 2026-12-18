@@ -243,6 +243,8 @@ function Camera({ idioma }: { idioma: Idioma }) {
           : <button type="button" className="acao" onClick={() => setLigada(true)}>{t.ligarCamera}</button>}
       </div>
       <div className="controles">
+        {/* Tirar o iframe da página encerra o acesso à câmera. */}
+        {ligada && <button type="button" className="acao" onClick={() => setLigada(false)}>{t.desligarCamera}</button>}
         <a className="acao" href={CAMERA}>{t.telaCheia}</a>
         <a className="acao" href={`${PERFIL}/camera-ascii`}>{t.codigo}</a>
       </div>

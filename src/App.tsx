@@ -68,6 +68,7 @@ export function App() {
       <footer>
         <a href={PERFIL}>github.com/Jvbmc</a>
         <Carimbo idioma={idioma} abrirMesa={() => setMesa(true)} />
+        <p className="assinatura">{t.feitoPor}</p>
       </footer>
       {mesa && <Mesa idioma={idioma} fechar={() => setMesa(false)} />}
     </>

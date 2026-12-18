@@ -30,6 +30,9 @@ test('a câmera ASCII só carrega depois do clique', () => {
   expect(screen.queryByTitle('Sua câmera em ASCII')).toBeNull()
   fireEvent.click(screen.getByRole('button', { name: 'Ligar câmera' }))
   expect(screen.getByTitle('Sua câmera em ASCII').getAttribute('src')).toBe('https://jvbmc.github.io/camera-ascii/?auto')
+  fireEvent.click(screen.getByRole('button', { name: 'Desligar câmera' }))
+  expect(screen.queryByTitle('Sua câmera em ASCII')).toBeNull()
+  expect(screen.getByRole('button', { name: 'Ligar câmera' })).toBeTruthy()
 })
 
 test('troca e lembra o idioma', () => {

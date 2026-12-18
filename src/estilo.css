@@ -143,6 +143,7 @@ footer a { font-size: clamp(1.6rem, 6vw, 5rem); font-weight: 750; font-stretch: 
 .rotulo { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; margin-bottom: 24px; padding-top: 8px; border-top: 1px solid currentColor; font: .78rem/1.4 var(--mono); letter-spacing: .06em; text-transform: uppercase; }
 .carimbo { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); margin: 40px 0 0; border: 2px solid currentColor; }
 .carimbo div { padding: 10px 14px; outline: 1px solid currentColor; }
+.assinatura { margin-top: 16px; font-weight: 650; }
 .carimbo dt { font: .72rem/1.4 var(--mono); letter-spacing: .06em; text-transform: uppercase; }
 .carimbo dd { margin: 2px 0 0; font-weight: 650; }
 .carimbo dd a { font: inherit; letter-spacing: 0; }
